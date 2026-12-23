@@ -18,14 +18,19 @@ async function connectClient() {
 
 async function signup(req, res) {
   const { username, password, email } = req.body;
+
   try {
     await connectClient();
+
     const db = client.db("test");
     const usersCollection = db.collection("users");
 
     const user = await usersCollection.findOne({ username });
+
     if (user) {
-      return res.status(400).json({ message: "User already exists!" });
+      return res.status(400).json({
+        message: "User already exists!",
+      });
     }
 
     const salt = await bcrypt.genSalt(10);
@@ -42,18 +47,27 @@ async function signup(req, res) {
 
     const result = await usersCollection.insertOne(newUser);
 
+    // Correct MongoDB property
+    const userId = result.insertedId;
+
     const token = jwt.sign(
-      { id: result.insertId },
+      { id: userId },
       process.env.JWT_SECRET_KEY,
       { expiresIn: "1h" }
     );
-    res.json({ token, userId: result.insertId });
+
+    res.json({
+      token,
+      userId,
+    });
+
   } catch (err) {
-    console.error("Error during signup : ", err.message);
-    res.status(500).send("Server error");
+    console.error("Error during signup:", err);
+    res.status(500).json({
+      message: "Server error",
+    });
   }
 }
-
 async function login(req, res) {
   const { email, password } = req.body;
   try {

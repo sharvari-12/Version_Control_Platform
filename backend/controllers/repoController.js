@@ -78,20 +78,29 @@ async function fetchRepositoryByName(req, res) {
 }
 
 async function fetchRepositoriesForCurrentUser(req, res) {
-  console.log(req.params);
   const { userID } = req.params;
 
   try {
-    const repositories = await Repository.find({ owner: userID });
-
-    if (!repositories || repositories.length == 0) {
-      return res.status(404).json({ error: "User Repositories not found!" });
+    if (!mongoose.Types.ObjectId.isValid(userID)) {
+      return res.status(400).json({
+        error: "Invalid User ID!"
+      });
     }
-    console.log(repositories);
-    res.json({ message: "Repositories found!", repositories });
+
+    const repositories = await Repository.find({
+      owner: userID
+    });
+
+    return res.status(200).json({
+      message: "Repositories fetched successfully!",
+      repositories
+    });
+
   } catch (err) {
-    console.error("Error during fetching user repositories : ", err.message);
-    res.status(500).send("Server error");
+    console.error("Error during fetching user repositories:", err);
+    return res.status(500).json({
+      error: "Server error"
+    });
   }
 }
 
