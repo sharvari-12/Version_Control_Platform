@@ -1,0 +1,29 @@
+# Terraform local files
+**/.terraform/*
+
+# Terraform state files
+*.tfstate
+*.tfstate.*
+*.tfstate.backup
+
+# Terraform plan files
+*.tfplan
+*.plan
+
+# Variable files containing secrets
+*.tfvars
+*.tfvars.json
+!*.example.tfvars
+
+# Crash logs
+crash.log
+crash.*.log
+
+# Sensitive credentials
+*.pem
+*.key
+.env
+.env.*
+
+# OS files
+.DS_Store
