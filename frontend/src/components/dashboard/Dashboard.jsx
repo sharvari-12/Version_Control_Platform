@@ -21,7 +21,7 @@ const Dashboard = () => {
     }
 
     const response = await fetch(
-      `http://localhost:3002/repo/user/${userId}`
+      `http://16.176.20.231:3002/repo/user/${userId}`
     );
 
     const data = await response.json();
@@ -39,7 +39,7 @@ const Dashboard = () => {
 
     const fetchSuggestedRepositories = async () => {
       try {
-        const response = await fetch(`http://localhost:3002/repo/all`);
+        const response = await fetch(`http://16.176.20.231:3002/repo/all`);
         const data = await response.json();
         setSuggestedRepositories(data);
         console.log(suggestedRepositories);
