@@ -1,0 +1,14 @@
+# Local environment and runtime secrets
+.env
+.env.*
+!.env.example
+backend/.env
+
+# Dependencies and generated frontend output
+node_modules/
+frontend/dist/
+
+# Local Terraform state and provider files
+terraform-infra/**/.terraform/
+terraform-infra/**/*.tfstate
+terraform-infra/**/*.tfstate.*
