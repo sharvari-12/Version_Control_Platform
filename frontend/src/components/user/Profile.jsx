@@ -20,7 +20,7 @@ const Profile = () => {
       if (userId) {
         try {
           const response = await axios.get(
-            `http://16.176.20.231:3002/userProfile/${userId}`
+            `https://api.csiace.com/userProfile/${userId}`
           );
           setUserDetails(response.data);
         } catch (err) {

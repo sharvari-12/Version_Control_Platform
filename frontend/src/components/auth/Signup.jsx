@@ -22,7 +22,7 @@ const Signup = () => {
     try {
       setLoading(true);
 
-      const res = await axios.post("http://16.176.20.231:3002/signup", {
+      const res = await axios.post("https://api.csiace.com/signup", {
         email: email,
         password: password,
         username: username,

@@ -21,7 +21,7 @@ const Login = () => {
     try {
       setLoading(true);
 
-      const res = await axios.post("http://16.176.20.231:3002/login", {
+      const res = await axios.post("https://api.csiace.com/login", {
         email: email,
         password: password,
       });
