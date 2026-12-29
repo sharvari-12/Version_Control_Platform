@@ -1,0 +1,17 @@
+version: 0.2
+
+phases:
+  install:
+    runtime-versions:
+      nodejs: 22
+    commands:
+      - npm ci --prefix frontend
+
+  build:
+    commands:
+      - npm run build --prefix frontend
+
+artifacts:
+  base-directory: frontend/dist
+  files:
+    - '**/*'
